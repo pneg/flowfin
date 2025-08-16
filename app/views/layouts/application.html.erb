@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Flowfin" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <nav id="sidebar">
+      <ul class="sidebar-list">
+        <li><%= link_to "Dashboard", dashboard_path %></li>
+        <li><%= link_to "Savings", savings_path %></li>
+        <li><%= link_to "Budget", budget_path %></li>
+        <li><%= link_to "Resources", resources_path %></li>
+        <li><%= link_to "Goals", goals_path %></li>
+        <li><%= link_to "Account", account_path %></li>
+      </ul>
+    </nav>
+
+    <div class="not-sidebar">
+      <header id="header">
+        <div class="header-left">
+          <label id="hamburger"></label>
+          <h1>Welcome!</h1>
+        </div>
+        <div class="header-right">
+          <div class="streak">🔥 0</div>
+        </div>
+      </header>
+
+      <main>
+        <%= yield %>
+      </main>
+    </div>
+  </body>
+</html>
