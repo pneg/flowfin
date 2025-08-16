@@ -8,3 +8,147 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --light-blue: #c2f6ff;
+  --mid-blue: #81cadb;
+  --dark-blue: #359693;
+  --green: #4fa022;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  font-family: 'Roboto', sans-serif;
+}
+
+body > * {
+  /* margin: 8px; */
+}
+
+/* sidebar */
+
+#sidebar {
+  background-color: var(--light-blue);
+  border-right: solid 4px var(--mid-blue);
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    font-size: 24px;
+    li {
+      padding: 8px;
+      border-bottom: solid 4px var(--mid-blue);
+    }
+    a {
+      text-decoration: none;
+      color: black;
+    }
+  }
+}
+
+/* topbar */
+
+.not-sidebar {
+  width: 100%;
+}
+
+#header {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px;
+  /* padding-bottom: 80px; */
+  background-color: var(--light-blue);
+  h1 {
+    font-size: 50px;
+    font-weight: normal;
+    font-family: "Archivo Black";
+  }
+  .streak {
+    font-size: 24px;
+    margin-right: 8px;
+  }
+}
+
+.green {
+  color: var(--green);
+}
+
+.red {
+  color: red;
+}
+
+/* dashboard */
+
+.dashboard {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+
+  .recommendations {
+    list-style: none;
+    font-size: 24px;
+    padding: 0;
+    li {
+      margin-top: 25px;
+    }
+  }
+
+  .dash-right {
+    text-align: right;
+    font-size: 24px;
+    img {
+      height: 200px;
+    }
+  }
+}
+
+/* savings */
+.savings {
+  text-align: center;
+  ul {
+    list-style: none;
+  }
+}
+
+/* budget */
+.budget-container {
+  text-align: center;
+}
+
+.budget {
+  height: 800px;
+}
+
+/* resources */
+.resources {
+  text-align: center;
+  ul {
+    list-style: none;
+  }
+}
+
+.resources > * {
+  margin: 10px auto;
+  border-radius: 4px;
+}
+
+/* Goals */
+.goals {
+  text-align: center;
+  ul {
+    list-style: none;
+  }
+}
